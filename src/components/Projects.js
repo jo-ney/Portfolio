@@ -2,23 +2,23 @@ import websiteImg1 from "../assets/ida.jpeg"
 import websiteImg2 from "../assets/Dino-game.jpeg"
 import websiteImg3 from "../assets/todo.jpeg"
 
-export default function projects(){
-    const config = {
+export default function projects({config}){
+    const projectConfig = {
         projects: [
             {
                 image: websiteImg1,
                 description: "My website is built with HTML, CSS, JS, and Bootstrap, ensuring a responsive design that works smoothly on all devices.",
-                link: "https://jo-ney.github.io/IDA/"
+                link: `${config?.baseURL?.gitHub}/IDA/`
             },
             {
                 image: websiteImg2,
                 description: "This Game build with HTML, CSS, JavaScript",
-                link: "https://jo-ney.github.io/Dino-game/"
+                link: `${config?.baseURL?.gitHub}/Dino-game/`
             },
             {
                 image: websiteImg3,
                 description: "Todo list Project build with MERN stack",
-                link: "https://jo-ney.github.io/todo-own-react//"
+                link: `${config?.baseURL?.gitHub}/todo-own-react/`
             }
 
         ]
@@ -32,7 +32,7 @@ export default function projects(){
         </div>
         <div className="w-full">
             <div className="flex flex-col justify-between md:flex-row px-10 gap-5">
-                {config.projects.map((project)=>(
+                {projectConfig.projects.map((project)=>(
                     
                         <div className="relative">
                             <img className="h-[280px] w-[500px]" src={project.image} />
